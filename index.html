@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modelos de Currículo – Desenvolvedor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=EB+Garamond:wght@400;500&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #faf8f3;
+    --navy: #0f1b2d;
+    --gold: #c9a84c;
+    --mid: #6b7280;
+    --neon: #00ffc2;
+    --dark: #0a0a0f;
+    --slate: #1a1f2e;
+    --accent: #5b6af9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e4dd;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .tab-btn {
+    padding: 10px 28px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    transition: all .3s;
+  }
+  .tab-btn.formal {
+    background: var(--navy);
+    color: var(--gold);
+  }
+  .tab-btn.moderno {
+    background: var(--slate);
+    color: var(--neon);
+  }
+  .tab-btn.active { transform: scale(1.06); box-shadow: 0 4px 20px rgba(0,0,0,.25); }
+  .tab-btn:not(.active) { opacity: .55; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn .45s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+
+  /* ──────────────────────────────
+     MODELO 1 – FORMAL CLÁSSICO
+  ────────────────────────────── */
+  .formal-resume {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--cream);
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    font-family: 'EB Garamond', serif;
+    color: var(--navy);
+  }
+
+  .f-header {
+    padding: 48px 56px 36px;
+    border-bottom: 2.5px solid var(--gold);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 24px;
+  }
+  .f-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+  .f-title {
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+  }
+  .f-contact {
+    text-align: right;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--mid);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .f-contact a { color: var(--navy); text-decoration: none; }
+
+  .f-body {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+  }
+  .f-main { padding: 36px 48px 48px 56px; border-right: 1px solid #ddd8cc; }
+  .f-side { padding: 36px 28px 48px; background: #f3f0e8; }
+
+  .f-section { margin-bottom: 32px; }
+  .f-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 11px;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ddd8cc;
+  }
+
+  .f-job { margin-bottom: 22px; }
+  .f-job-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .f-job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .f-job-period {
+    font-size: 12px;
+    color: var(--mid);
+    font-family: 'DM Sans', sans-serif;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .f-job-company {
+    font-size: 14px;
+    color: var(--gold);
+    font-style: italic;
+    margin: 2px 0 8px;
+  }
+  .f-job ul { padding-left: 16px; }
+  .f-job li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3a3a4a;
+    margin-bottom: 4px;
+  }
+
+  .f-skill-group { margin-bottom: 18px; }
+  .f-skill-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--mid);
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 6px;
+  }
+  .f-skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .f-tag {
+    font-size: 12px;
+    padding: 3px 9px;
+    background: #e8e3d8;
+    color: var(--navy);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .f-edu { margin-bottom: 16px; }
+  .f-edu-degree {
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'Playfair Display', serif;
+  }
+  .f-edu-school { font-size: 13px; color: var(--gold); font-style: italic; }
+  .f-edu-year { font-size: 12px; color: var(--mid); font-family: 'DM Sans', sans-serif; }
+
+  .f-lang { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; }
+  .f-lang span:last-child { color: var(--mid); font-style: italic; }
+
+  .f-summary {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #3a3a4a;
+  }
+
+  /* ──────────────────────────────
+     MODELO 2 – MODERNO TECH
+  ────────────────────────────── */
+  .modern-resume {
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--dark);
+    box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(0,255,194,.08);
+    font-family: 'DM Sans', sans-serif;
+    color: #e2e8f0;
+    position: relative;
+    overflow: hidden;
+  }
+  .modern-resume::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(91,106,249,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .modern-resume::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, rgba(0,255,194,.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .m-header {
+    padding: 48px 56px 40px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 24px;
+    position: relative;
+  }
+  .m-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--neon);
+    background: rgba(0,255,194,.08);
+    border: 1px solid rgba(0,255,194,.2);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+  }
+  .m-name {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -2px;
+    line-height: 1;
+    color: #fff;
+  }
+  .m-name span { color: var(--neon); }
+  .m-title {
+    font-size: 14px;
+    color: #8892a4;
+    margin-top: 8px;
+    font-weight: 300;
+    letter-spacing: .5px;
+  }
+  .m-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: right;
+  }
+  .m-contact-item {
+    font-size: 12px;
+    color: #8892a4;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+  .m-contact-item a { color: #8892a4; text-decoration: none; transition: color .2s; }
+  .m-contact-item a:hover { color: var(--neon); }
+  .m-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  .m-body {
+    display: grid;
+    grid-template-columns: 1fr 210px;
+  }
+  .m-main { padding: 36px 48px 48px 56px; }
+  .m-side { padding: 36px 28px 48px; background: rgba(255,255,255,.025); border-left: 1px solid rgba(255,255,255,.05); }
+
+  .m-section { margin-bottom: 36px; }
+  .m-section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .m-section-line { flex: 1; height: 1px; background: rgba(255,255,255,.06); }
+  .m-section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .m-job { margin-bottom: 24px; padding-left: 18px; border-left: 2px solid rgba(91,106,249,.3); position: relative; }
+  .m-job::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 5px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(91,106,249,.6);
+  }
+  .m-job-header { display: flex; justify-content: space-between; align-items: baseline; }
+  .m-job-title { font-size: 16px; font-weight: 600; color: #fff; }
+  .m-job-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #8892a4;
+    white-space: nowrap;
+  }
+  .m-job-company { font-size: 13px; color: var(--neon); margin: 3px 0 10px; font-weight: 300; }
+  .m-job ul { padding-left: 15px; }
+  .m-job li { font-size: 13px; line-height: 1.7; color: #a0aab8; margin-bottom: 4px; }
+
+  .m-skill-group { margin-bottom: 20px; }
+  .m-skill-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8892a4;
+    margin-bottom: 8px;
+  }
+  .m-skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .m-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    background: rgba(91,106,249,.1);
+    color: #a5b0ff;
+    border-radius: 3px;
+    border: 1px solid rgba(91,106,249,.18);
+  }
+  .m-tag.neon {
+    background: rgba(0,255,194,.07);
+    color: var(--neon);
+    border-color: rgba(0,255,194,.15);
+  }
+
+  .m-edu { margin-bottom: 16px; }
+  .m-edu-degree { font-size: 14px; font-weight: 500; color: #dde1ea; }
+  .m-edu-school { font-size: 12px; color: var(--neon); margin: 2px 0; }
+  .m-edu-year { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8892a4; }
+
+  .m-lang { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: #a0aab8; }
+  .m-lang span:last-child { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+
+  .m-summary { font-size: 14px; line-height: 1.8; color: #a0aab8; }
+
+  /* Print hint */
+  .print-hint {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #999;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  @media (max-width: 640px) {
+    .f-body, .m-body { grid-template-columns: 1fr; }
+    .f-header, .m-header { grid-template-columns: 1fr; }
+    .f-contact, .m-contact { text-align: left; }
+    .m-contact-item { justify-content: flex-start; }
+    .f-main, .f-side, .m-main, .m-side { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panel active" id="panel-formal">
+<div class="formal-resume">
+
+  <div class="f-header">
+    <div>
+      <div class="f-name">Silvana Acioli<br>Pereira</div>
+      <div class="f-title">Desenvolvedora Front-end | UI Designer</div>
+    </div>
+    <div class="f-contact">
+      silvanaaciolip@gmail.com<br>
+      +55 (11) 98682-8448<br>
+      linkedin.com/in/silvana-pereira21<br>
+      github.com/SilvanaAcioli<br>
+      São Paulo, SP
+    </div>
+  </div>
+
+  <div class="f-body">
+    <div class="f-main">
+
+      <div class="f-section">
+        <div class="f-section-title">Perfil Profissional</div>
+        <p class="f-summary">
+          Desenvolvedora Front‑end com 4 anos de experiência na criação interfaces digitais, e-mails responsivos e publicação na plataforma Salesforce (CRM).
+          Background de 10 anos em UI Design, com foco em hierarquia visual, usabilidade e consistência de interface. Atualemnte meu estudo também estão expandindo
+          para a área de Dados. Atuação focada em boas práticas de desenvolvimento, código organizado e soluções que integram qualidade técnica, usabilidade e valor para o negócio.
+        </p>
+      </div>
+
+      <div class="f-section">
+        <div class="f-section-title">Experiência Profissional</div>
+
+        <div class="f-job">
+          <div class="f-job-header">
+            <div class="f-job-title">Desenvolvedor Jr.</div>
+            <div class="f-job-period">Jan 2022 – Presente</div>
+          </div>
+          <div class="f-job-company">BRQ Digital Solutions · São Paulo, SP</div>
+          <ul>
+            <li>Desenvolvimento de e-mail Marketing em HTML e CSS</li>
+            <li>Desenvolvimento de Templates na plataforma Content Builder</li>
+            <li>Testes de qualidade na plataforma Litmus e na plataforma Content Builder para disparo do CRM. </li>
+          </ul>
+        </div>
+
+        <div class="f-job">
+          <div class="f-job-header">
+            <div class="f-job-title">UI Designer</div>
+            <div class="f-job-period">Mar 2020 – Dez 2021</div>
+          </div>
+          <div class="f-job-company">Maxior · São Paulo, SP</div>
+          <ul>
+            <li>Criação de interfaces visuais para sites, landing pages e campanhas digitais</li>
+            <li>Colaboração direta com social media</li>
+            <li>Organização de arquivos e padronização visual dos projetos gráficos</li>
+            <li>Atuação em múltiplos projetos simultaneamente (ambiente ágil)</li>
+          </ul>
+        </div>
+
+        <div class="f-job">
+          <div class="f-job-header">
+            <div class="f-job-title">Assistente de Comunicação e Marketing</div>
+            <div class="f-job-period">Mar 2019 – Mar 2020</div>
+          </div>
+          <div class="f-job-company">Rommanel · São Paulo, SP</div>
+          <ul>
+            <li>Apoio no planejamento e execução de campanhas de marketing</li>
+            <li>Suporte na gestão de redes sociais e conteúdos digitais</li>
+            <li>Organização de arquivos, briefings e materiais criativos</li>
+            <li>Criação para sites, emails, material grafico e campanhas digitais</li>
+            <li>Apoio aos PDVs</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="f-side">
+
+      <div class="f-section">
+        <div class="f-section-title">Formação</div>
+        <div class="f-edu">
+          <div class="f-edu-degree">Graduação, Comunicação Social - Design Gráfico</div>
+          <div class="f-edu-school">UNIP – Universidade Paulista</div>
+          <div class="f-edu-year">2014 – 2016</div>
+        </div>
+        <div class="f-edu">
+          <div class="f-edu-degree">Tecnologia em Banco de Dados</div>
+          <div class="f-edu-school">UNINOVE - Universidade Nove de Julho</div>
+          <div class="f-edu-year">2023 – 2026</div>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <div class="f-section-title">Competências</div>
+        <div class="f-skill-group">
+          <div class="f-skill-label">Front-end</div>
+          <div class="f-skill-tags">
+            <span class="f-tag">HTML</span>
+            <span class="f-tag">CSS</span>
+            <span class="f-tag">JavaScript</span>
+            <span class="f-tag">React</span>
+            <span class="f-tag">Angular</span>
+            <span class="f-tag">Salesforce / LWC</span>
+          </div>
+        </div>
+        <div class="f-skill-group">
+          <div class="f-skill-label">Back-end</div>
+          <div class="f-skill-tags">
+            <span class="f-tag">Node.js</span>
+            <span class="f-tag">Python</span>
+          </div>
+        </div>
+        <div class="f-skill-group">
+          <div class="f-skill-label">Infraestrutura</div>
+          <div class="f-skill-tags">
+            <span class="f-tag">AWS</span>
+            <span class="f-tag">Docker</span>
+          </div>
+        </div>
+        <div class="f-skill-group">
+          <div class="f-skill-label">Dados</div>
+          <div class="f-skill-tags">
+            <span class="f-tag">SQL</span>
+            <span class="f-tag">Power BI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-section">
+        <div class="f-section-title">Idiomas</div>
+        <div class="f-lang"><span>Português</span><span>Nativo</span></div>
+        <div class="f-lang"><span>Inglês</span><span>Intermediário</span></div>
+        <div class="f-lang"><span>Espanhol</span><span>Básico</span></div>
+      </div>
+
+      <div class="f-section">
+        <div class="f-section-title">Certificações em andamento</div>
+        <div style="font-size:13px; line-height: 1.9; color:#3a3a4a;">
+          Salesforce Platform Administrator<br>
+          Salesforce Platform Developer<br>
+          Agentforce Specialist
+        </div>
+      </div>
+
+    </div>
+  </div>
